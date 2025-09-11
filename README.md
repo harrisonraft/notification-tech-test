@@ -12,33 +12,34 @@ This is a technical assessment focused on building a notification system. The as
 
 ### Step 1: Core Notification System
 
-Build a notification system with the following features:
+We need a notification system to allow us to display notifications to users. This system should support being used from both
+components in the UI, and from non-UI code (services, utilities, etc.). This means that we need a JavaScript-first API, instead
+of a component only solution.
+
+**Core requirements:**
 
 **Notification API Requirements:**
 - Create a notification API that can send/create notifications
-- Support removing existing notifications
-- Component should display a maximum of 3 notifications at a time
+- Support removing notifications
 
-**UI Component Requirements:**
+**UI Requirements:**
 - Create a component that receives and displays notifications
 - Each notification should have a dismiss button for manual removal
+- Limit the number of visible notifications to 3 at any time
 - Don't worry about styling - focus on functionality
 
 **Integration:**
-- The notification component should be usable in an app shell
+- Place the notification renderer component inside app.tsx
 
 ## Expected Flow
 
 ```
-[Button Click, in app.tsx]
+[Button Click, in components/RandomNotificationCreator.tsx]
           │
           ▼
 ┌──────────────────────┐
-│  NotificationService │ ◄─── API to create notification
-│                      │
-│  • Manages queue     │ ◄─── API to dismiss notification  
-│  • Max 3 visible     │
-│                      │
+│   NotificationAPI    │ ◄─── API to create notification 
+│                      │ ◄─── API to dismiss notification
 └──────────┬───────────┘
            │ Notifies with changes to items that should be displayed
            │ (either when new item ready to display, or item dismissed)
@@ -47,7 +48,6 @@ Build a notification system with the following features:
 │ NotificationRenderer │
 │                      │
 │ • Displays up to 3   │
-│ • Shows dismiss btn  │
 └──────────────────────┘
 ```
 
@@ -55,19 +55,8 @@ Build a notification system with the following features:
 
 ✅ **Allowed:**
 - Utility libraries (lodash, rxjs, etc.)
-- AI assistance for specific implementation details
+- AI assistance for specific implementation details, or copilot-style IDE integration
 
 ❌ **Not Allowed:**
 - State management libraries (Redux, MobX, etc.)
 - Full AI-generated workflows or agentic tools
-
-## Extra steps, discuss if time allows
-
-### Extend the notification system to support:
-- Auto-dismiss notifications on a timer
-- Auto-dismiss notifications when a promise resolves
-
-### Implement support for different notification types:
-- **Info**: Standard notification
-- **Image**: Accepts an image URL and displays it in the notification
-- **Error**: Displays with a red background (or error styling)

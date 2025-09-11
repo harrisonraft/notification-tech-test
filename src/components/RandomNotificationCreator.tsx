@@ -19,7 +19,7 @@ export const RandomNotificationCreator = () => {
     const handleSendNotification = () => {
         const notification = getRandomNotification();
 
-        // TODO: Create notification via NotificationService
+        // TODO: Create notification via NotificationAPI
     }
 
     return (

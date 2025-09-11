@@ -5,6 +5,7 @@ This is a technical assessment focused on building a notification system. The as
 ## Getting Started
 
 1. Install dependencies: `npm install`
+    * This requires node 20.19+, or 22.12+
 2. Start the development server: `npm run dev`
 3. Begin implementing the notification system according to the requirements below
 
